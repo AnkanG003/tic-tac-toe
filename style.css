@@ -1,0 +1,117 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+h1 {
+    color: whitesmoke;
+    margin-bottom: 2rem;
+}
+
+body {
+    background-color: #000000;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: sans-serif;
+     position: relative;
+     overflow: hidden;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.game {
+    height: 60vmin;
+    width: 60vmin;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5vmin;
+}
+
+.box {
+    height: 18vmin;
+    width: 18vmin;
+    border-radius: 1rem;
+    border: none;
+    background-color: #fff;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    font-size: 8vmin;
+    color: #44de10;
+}
+
+.box:hover {
+    box-shadow: 0 4px 25px rgba(128, 235, 6,0.5);
+    transition: box-shadow 0.3s ease;
+}
+
+#resetbutton{
+    margin-top: 10%;
+    padding: 1rem;
+    font-size: 1.5rem;
+    border-radius: 1rem;
+   border: none;
+}
+
+.msg-container {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  z-index: 10; /* 👈 Bring it on top of blur */
+  backdrop-filter: none; /* 👈 prevent container from inheriting blur */
+}
+
+
+
+#msg {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+#newgame {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    background-color: #44de10;
+    color: #fff;
+    cursor: pointer;
+}
+
+.hide{
+    display: none;
+}
+
+
+
+.blur {
+  filter: blur(5px);
+  pointer-events: none; /* disables clicking through the blur */
+}
+
+.msg-container::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: -1;
+}
